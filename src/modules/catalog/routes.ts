@@ -221,7 +221,10 @@ catalogRouter.put("/packages/:code", ...superAdmin, validateBody(packageInput), 
   const existing = await packageByIdentifier(param(request.params.code));
   const payload = packagePayload(request.body as JsonObject, existing);
   const heroImages = payload.heroImages.length ? JSON.stringify(payload.heroImages) : existing.hero_images_json ?? "[]";
-  const related = payload.related.length ? JSON.stringify(payload.related) : existing.related_package_codes_json ?? "[]";
+ // const related = payload.related.length ? JSON.stringify(payload.related) : existing.related_package_codes_json ?? "[]";
+  const body = request.body as JsonObject;
+  const related =body.relatedPackageCodes !== undefined ||body.relatedPackages !== undefined ? JSON.stringify(payload.related): existing.related_package_codes_json ?? "[]";
+  
   await transaction(async (client) => {
     await client.query(
       `UPDATE travel_packages SET package_code = $1, hero_title = $2, short_title = $3, brand_name = $4, days = $5, avg_cost = $6, pickup = $7, best_time = $8, climate = $9, suitable = $10, thumbnail_url = $11, highlights = $12, overview = $13, includes_text = $14, excludes_text = $15, note = $16, hero_images_json = $17, related_package_codes_json = $18, updated_at = NOW() WHERE id = $19`,
