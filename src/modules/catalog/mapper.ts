@@ -93,6 +93,7 @@ export const mapPackageDetail = (pkg: PackageRow, itinerary: ItineraryRow[], rel
     },
     inclusions: lines(pkg.includes_text),
     exclusions: lines(pkg.excludes_text),
+    relatedPackageCodes: parseJsonList(pkg.related_package_codes_json),
     relatedPackages: related.map(mapPackageSummary),
   };
 };
